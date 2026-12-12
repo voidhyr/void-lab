@@ -8,64 +8,69 @@
 I'm Dani Sam (voidhyr), an aspiring software engineer. This lab documents my
 practice, experiments and lessons learned.
 
-I'm interested in computer systems, efficient computing and WebAssembly. I'm
-learning Rust through small projects, and I still use Python for tools, data
-scripts and charts. Earlier work here is mostly Python, and I've kept it as a
-record of how I got here.
+I'm interested in networking, telecom, IoT and distributed systems, and in
+building software that stays reliable when connections and hardware are not.
+I'm learning Elixir and OTP through small projects, and I'm exploring how
+sensors, devices and messaging fit together. Embedded work is a side interest.
+Earlier work here is mostly Python, and I've kept it as a record of how I got
+here.
 
-I want to build useful software, understand it deeply and explore how
-computing can become more accessible to people with limited resources. My
-direction may change as I learn.
+I want to build useful software, understand it deeply and explore how computing
+can be efficient and accessible to people with limited resources. My direction
+may change as I learn.
 
 ## Currently Learning & Exploring
 
 | Area | Current focus |
 | --- | --- |
-| Rust | Ownership, structs, collections, testing and Cargo |
-| WebAssembly | Running Rust in the browser |
-| Computer systems | Performance, measurement and how programs use the CPU |
-| Maths | Linear algebra and statistics, alongside practical work |
-| Python | Tools, data scripts, testing and plotting results |
+| Elixir | Pattern matching, immutability, recursion, Enum/Stream, Mix, ExUnit |
+| OTP | Processes, message passing, GenServer, supervisors, failure recovery |
+| Messaging and networking | MQTT, publish/subscribe, delivery guarantees, unreliable networks |
+| IoT and embedded (side interest) | ESP32, reading sensors, sending data to a broker |
+| Linux | Command line, troubleshooting, networking tools |
+| SQL and SQLite | Storing and querying data from small projects |
 
 These are learning directions, not claims of mastery or completed research.
 
 ## Learning Path
 
-1. **Learn Rust by building a small project.** Write code I can explain,
+1. **Learn Elixir by building small programs.** Write code I can explain,
    modify and debug myself.
-2. **Run the same code natively and in the browser.** Learn how WebAssembly
-   builds work and where they differ.
-3. **Measure, don't assume.** Separate the work being timed from everything
-   else, repeat measurements and report ranges honestly.
-4. **Study maths alongside code.** Use small examples and plots.
-5. **Keep Python as a supporting tool.** Use it for scripts, data handling and
-   charts.
-6. **Explore through experiments.** Ask clear questions, record what happened
-   and say what the results do and don't show.
+2. **Learn how OTP handles failure.** Start with processes and message passing,
+   then GenServers and supervisors, and see what happens when things crash.
+3. **Learn messaging basics.** Run a local MQTT broker, publish and subscribe,
+   and understand what delivery guarantees do and don't promise.
+4. **Connect software to real devices.** Read a sensor on an ESP32 and send the
+   data to a program I wrote.
+5. **Measure, don't assume.** Repeat measurements, separate the thing being
+   timed from everything else and report ranges honestly.
+6. **Keep SQL and Python as supporting tools.** Use them for storage, scripts
+   and charts when they're the simplest fit.
 
 These stages overlap. I don't need to master every topic before building.
-Git, Linux, debugging and documentation are part of the process throughout.
+Git, Linux, debugging, testing and documentation are part of the process
+throughout.
 
 ## Projects
 
-### mote (in progress)
+### Elixir practice (in progress)
 
-A small 2D particle simulation written in Rust, intended to run both natively
-and in a web browser through WebAssembly. It is a learning project: the goal is
-a finished, understandable result with a README that explains how it works and
-its limitations.
+A growing set of small, task-based exercises: from basic functions and data
+structures to processes, supervised workers and simple message-passing
+programs. The aim is understanding, not volume: each exercise has tests and a
+short note on what I learned.
 
-[Browse mote](projects/mote/)
+[Browse the exercises](fundamentals/elixir/)
 
-### Books to Scrape (learning project)
+### Books to Scrape (earlier Python project)
 
 A Python scraper using HTTPX, BeautifulSoup and SQLite to collect book titles,
 links, prices, ratings and availability from Books to Scrape.
 
-The next milestone is a reliable small version: correct extraction, separate
-parsing and execution, handle failures, test with local HTML samples and verify
-duplicate-safe database updates. These are improvement goals, not a statement
-that every item is already complete.
+It is kept as a record of earlier learning. Improvement goals included
+separating parsing from execution, handling failures, testing with local HTML
+samples and making database updates duplicate-safe. These are goals, not a
+statement that every item is complete.
 
 [Browse the scraper](projects/books-to-scrape/)
 
@@ -74,11 +79,10 @@ that every item is already complete.
 ```text
 void-lab/
 ├── projects/
-│   ├── mote/              Rust and WebAssembly simulation (in progress)
 │   └── books-to-scrape/   Python scraper with SQLite storage
 ├── fundamentals/
+│   ├── elixir/            Elixir and OTP practice, one Mix project per exercise
 │   ├── python/            Python practice exercises and small scripts
-│   ├── rust/              Small Rust exercises while learning the language
 │   └── dsa/               Data structures and algorithms exercises
 ├── archive/               Earlier work kept for reference
 └── README.md
@@ -87,18 +91,18 @@ void-lab/
 | Folder | Purpose |
 | --- | --- |
 | `projects/` | Projects I'm building or improving, each with its own README |
-| `fundamentals/python/` | Introductory and intermediate Python practice: basics, collections, loops, OOP, patterns and small games |
-| `fundamentals/rust/` | Small Rust exercises and notes, one Cargo project per exercise |
+| `fundamentals/elixir/` | Small Elixir and OTP exercises with tests and notes |
+| `fundamentals/python/` | Python practice: basics, collections, loops, OOP, patterns and small games |
 | `fundamentals/dsa/` | Searching, sorting, graph algorithms and other exercises |
-| `archive/` | Earlier projects retained for reference |
+| `archive/` | Earlier work retained for reference, including a Rust/WebAssembly experiment |
 
 Additional folders will be introduced when they contain actual work.
 
 ## Tools
 
-- **Main language (learning):** Rust
-- **Supporting language:** Python, with NumPy, Pandas and Matplotlib
-- **Data and storage:** SQL and SQLite
+- **Main language (learning):** Elixir, with Mix and ExUnit
+- **Supporting languages:** Python (NumPy, Pandas, Matplotlib) and SQL/SQLite
+- **Messaging and devices:** MQTT with Mosquitto, ESP32
 - **Development environment:** Ubuntu/Linux, Neovim, Git/GitHub
 - **Python environments:** uv
 
@@ -108,7 +112,8 @@ Additional folders will be introduced when they contain actual work.
 - Understand code well enough to explain, change and debug it.
 - Use AI assistance thoughtfully; verify its output and document assistance where relevant.
 - Prefer simple approaches when they solve the problem adequately.
-- Measure performance rather than assuming it.
+- Design for failure: networks drop, devices reset, messages get duplicated.
+- Measure performance and reliability rather than assuming them.
 - Write tests for meaningful behaviour, including failure cases.
 - Respect source access rules and rate limits when collecting data.
 - Document setup, limitations, results and lessons learned.
