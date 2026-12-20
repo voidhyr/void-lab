@@ -13,6 +13,10 @@ defmodule LedProcess do
       {:get, from} ->
         send(from, {:state, state})
         loop(state)
+
+      :reset ->
+        IO.puts("led reset")
+        loop(:off)
     end
   end
 
@@ -22,7 +26,7 @@ end
 
 led = LedProcess.start()
 send(led, :toggle)
-send(led, :toggle)
+send(led, :reset)
 send(led, {:get, self()})
 
 receive do
