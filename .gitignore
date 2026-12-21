@@ -1,95 +1,100 @@
-
-*$py.class
-# Backup files
-*.bak
-build/
-# Byte-compiled / optimized / DLL files
-.cache
-*.cap
-# C extensions
-clab-lab01/
-*.code-workspace
-config.ini
-*.cover
-.coverage
-.coverage.*
-coverage.xml
-credentials.py
-*.db
-*.db__pycache__/
-db.sqlite3
-develop-eggs/
-dist/
-# Distribution / packaging
-# Django / Flask stuff (if applicable)
-.dmypy.json
-dmypy.json
-docs/_build/
-downloads/
+# --- OS and editor files ---
 .DS_Store
-*.egg
-*.egg-info/
-.eggs/
-eggs/
-.env
-env/
-ENV/
-env.bak/
-# Environment directories
-htmlcov/
-.hypothesis/
-.idea/
-.installed.cfg
-# Installer logs
-instance/
-.ipynb_checkpoints
-# Jupyter Notebook checkpoints
-*.key
-lib/
-lib64/
-local_settings.py
-*.log
-*.manifest
-# mypy
-.mypy_cache/
-# Network captures — don't commit packet data
-nosetests.xml
-notes/
-.nox/
-# Other OS / editor junk
-parts/
-*.pcap
-*.pem
-pip-delete-this-directory.txt
-pip-log.txt
-# PyBuilder
-*.pyc
-__pycache__/
-# PyCharm / VSCode project files
-*.py[cod]
-*.py,cover
-# PyInstaller
-.pyre/
-# Pyre type checker
-.pytest_cache/
-.Python
-.scrapy
-# Scrapy stuff
-sdist/
-secrets.py
-# Sensitive files — never commit these
-*.so
-*.spec
-# Sphinx documentation
-*.swp
-target/
 Thumbs.db
-.tox/
-# Unit test / coverage reports
-var/
+*.swp
+.idea/
+.vscode/
+*.code-workspace
+
+# --- Elixir / Mix (each Mix project also has its own .gitignore) ---
+_build/
+deps/
+cover/
+doc/
+.fetch
+erl_crash.dump
+*.ez
+*.beam
+.elixir_ls/
+.elixir-tools/
+.lexical/
+
+# --- Secrets and private files: never commit these ---
+.env
+*.key
+*.pem
+credentials.py
+secrets.py
+config.ini
+
+# --- Data, logs and captures ---
+*.db
+db.sqlite3
+*.log
+*.pcap
+*.cap
+clab-lab01/
+*.bak
+
+# --- Local-only folders ---
+notes/
+.cache
+target/
+
+# --- Python: bytecode ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.py,cover
+.Python
+
+# --- Python: virtual environments ---
 .venv
 venv/
 venv.bak/
-.vscode/
-# VS Code / JetBrains
+env/
+env.bak/
+ENV/
+
+# --- Python: test, coverage and type-checker output ---
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.hypothesis/
+.tox/
+.nox/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+nosetests.xml
+.ipynb_checkpoints
+
+# --- Python: packaging and build output ---
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+*.egg
+*.egg-info/
+.installed.cfg
+*.manifest
+*.spec
+*.so
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Web framework and docs leftovers ---
+instance/
+local_settings.py
+.scrapy
 .webassets-cache
+docs/_build/
