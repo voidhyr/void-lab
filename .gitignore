@@ -19,6 +19,11 @@ erl_crash.dump
 .elixir-tools/
 .lexical/
 
+# AtomVM
+*.avm
+*.img
+*.uf2
+
 # --- Secrets and private files: never commit these ---
 .env
 *.key
